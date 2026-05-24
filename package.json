@@ -1,0 +1,14 @@
+{
+  "name": "summer-mixtape-player",
+  "private": true,
+  "version": "1.0.0",
+  "description": "여름 믹스테이프 픽셀풍 미니 플레이어",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SUMMER MIXTAPE · 여름 믹스테이프</title>
+  <meta name="description" content="여름을 부르는 6곡으로 만든 픽셀풍 미니 믹스테이프 플레이어." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sunflower:wght@300;500;700&family=VT323&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-deco" aria-hidden="true">
+    <span class="bg-deco__sun"></span>
+    <span class="bg-deco__cloud bg-deco__cloud--a"></span>
+    <span class="bg-deco__cloud bg-deco__cloud--b"></span>
+    <span class="bg-deco__palm"></span>
+  </div>
+
+  <header class="site-head">
+    <p class="site-head__kicker">VOL.01 · 여름 한정반</p>
+    <h1 class="site-head__title">
+      <span aria-hidden="true">☀</span>
+      SUMMER MIXTAPE
+      <span aria-hidden="true">☀</span>
+    </h1>
+    <p class="site-head__sub">파도, 매미, 노을 — 여름을 부르는 6곡을 골라 담았어요.</p>
+  </header>
+
+  <main class="stage" aria-label="믹스테이프 플레이어">
+    <section class="mixtape" aria-labelledby="mixtape-title">
+      <h2 id="mixtape-title" class="sr-only">미니 카세트 플레이어</h2>
+
+      <div class="mixtape__brand-row">
+        <span class="mixtape__sticker" aria-hidden="true">SIDE&nbsp;A</span>
+        <span class="mixtape__brand">MIXTAPES</span>
+      </div>
+
+      <div class="mixtape__main">
+        <!-- 왼쪽: 플레이어(LCD + CD + 트랜스포트) -->
+        <div class="mixtape__player" id="player">
+          <div class="mixtape__player-top">
+            <div class="mixtape__lcd" aria-live="polite">
+              <div class="mixtape__lcd-main">
+                <div class="mixtape__lcd-line mixtape__lcd-line--lg" id="lcdLine1">[비어 있음]</div>
+                <div class="mixtape__lcd-line mixtape__lcd-line--lg" id="lcdLine2">선택된 디스크 없음</div>
+                <div class="mixtape__lcd-line mixtape__lcd-line--sm" id="lcdLine3">
+                  오른쪽에서 디스크를 한 번 누르면 바로 재생돼요.
+                </div>
+              </div>
+              <div class="mixtape__lcd-divider"></div>
+              <div class="mixtape__lcd-meta" id="lcdMeta">
+                <span class="mixtape__lcd-meta-row">—</span>
+                <span class="mixtape__lcd-meta-row">—</span>
+                <span class="mixtape__lcd-meta-row">—</span>
+              </div>
+            </div>
+
+            <div class="mixtape__disc-col">
+              <div class="mixtape-cd mixtape-cd--empty" id="cd" aria-hidden="true">
+                <div class="mixtape-cd__label" id="cdLabel"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mixtape__transport">
+            <div class="mixtape__btn-row">
+              <button type="button" class="mixtape-btn mixtape-btn--prev" id="btnPrev" aria-label="이전 곡">⏮</button>
+              <button type="button" class="mixtape-btn mixtape-btn--play" id="btnPlay" aria-label="재생">▶</button>
+              <button type="button" class="mixtape-btn mixtape-btn--pause" id="btnPause" aria-label="일시정지">⏸</button>
+              <button type="button" class="mixtape-btn mixtape-btn--next" id="btnNext" aria-label="다음 곡">⏭</button>
+              <button type="button" class="mixtape-btn mixtape-btn--eject" id="btnEject" aria-label="이젝트">
+                <span class="mixtape-btn__eject-icon" aria-hidden="true">
+                  <span></span><span></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="mixtape__progress-row">
+              <input
+                type="range"
+                class="mixtape__progress"
+                id="prog"
+                min="0"
+                max="1000"
+                step="1"
+                value="0"
+                aria-label="재생 위치"
+              />
+              <div class="mixtape__prog-times">
+                <span id="progCur">0:00</span>
+                <span id="progTot">/ —</span>
+              </div>
+            </div>
+
+            <div class="mixtape__volume-row">
+              <label class="mixtape__vol-label" for="vol">VOL</label>
+              <input
+                type="range"
+                id="vol"
+                class="mixtape__volume"
+                min="0"
+                max="100"
+                step="1"
+                value="80"
+                aria-label="볼륨"
+              />
+            </div>
+          </div>
+
+          <audio id="audio" preload="metadata"></audio>
+        </div>
+
+        <!-- 오른쪽: 트랙 그리드 -->
+        <aside class="mixtape__side" aria-labelledby="tracks-title">
+          <div class="mixtape__side-head">
+            <h2 id="tracks-title" class="mixtape__side-title">TRACKS</h2>
+            <span class="mixtape__side-count" id="trackCount">— / —</span>
+          </div>
+          <div class="mixtape__grid-scroll">
+            <div class="mixtape__grid" id="grid"></div>
+          </div>
+        </aside>
+      </div>
+
+      <p class="mixtape__hint">
+        Tip · 디스크를 누르면 그 곡이 바로 재생돼요. 같은 디스크를 다시 누르면 일시정지 / 재개돼요.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <span>여름을 잘 나는 법 · 미니 사이드 프로젝트</span>
+    <a href="../index.html" class="site-foot__home">← 데스크톱으로 돌아가기</a>
+  </footer>
+
+  <script src="music-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
